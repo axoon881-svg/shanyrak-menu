@@ -234,9 +234,9 @@ const I = {
 /* [image, Turkish name, Kazakh/Russian name, price] — image null = text row */
 const MENU = [
  {id:"salatalar",tr:"Salatalar",kz:"Салаттар",items:[
-  ["olivie","Rus salatası","Оливье",255],["sezar","Tavuk Sezar salatası","Цезарь",275],["grek","Grek salatası","Грек салаты",245],
-  ["mevsim","Mevsim salata","Балғын салаты",170],["ringa","Ringa balığı salatası","Сельдь балығы қосылған салат",245],["vinegret","Vinegret salatası","Винегрет",245],
-  ["asya","Asya salatası","Азия салаты",260],["patlican","Çıtır patlıcan ve domates salatası","Баклажан қосылған қытырлақ салат",285],["malibu","Malibu salatası","Малибу салаты",275]]},
+  ["olivie","Rus salatası","Оливье",320],["sezar","Tavuk Sezar salatası","Цезарь",350],["grek","Grek salatası","Грек салаты",310],
+  ["vinegret","Vinegret salatası","Винегрет",310],["asya","Asya salatası","Азия салаты",410],["mevsim","Mevsim salata","Балғын салаты",220],
+  ["patlican","Çıtır patlıcan ve domates salatası","Баклажан қосылған қытырлақ салат",395],["kusyuvasi","Kuş yuvası salatası","«Құс ұясы» салаты",350]]},
  {id:"sicak",tr:"Sıcak yemekler",kz:"Ыстық тағамдар",items:[
   ["besbarmak","Beşbarmak","Бесбармақ",650],["manty","Sığır eti mantı","Сиыр етінен манты",425],["ciphe","Buğulanmış kuzu eti","Сірне",695],
   ["pilav","Pilav","Палау",350],["fri","Etli patates kızartması","Фри етпен",550],["salma","Nan salma","Нан салма",330],
@@ -245,10 +245,10 @@ const MENU = [
   ["fetuccine","Mantarlı ve tavuk etli makarna","Фетучини с курицей и грибами",425],["evlagman","Ev lağmanı","Үй лағманы",350],["suyru","Suyru lağmen","Суйру лағман",350],
   ["guyru","Guyru lağmen","Гуйру лағман",350],["cuomyan","Kavrulmuş lağmen","Цомян",350],["tomyum","Tom Yum","Том Ям",460],["ganfan","Ganfan","Ганфан",510]]},
  {id:"corbalar",tr:"Çorbalar",kz:"Сорпалар",items:[
-  ["kuzucorba","Kuzu eti çorbası","Қой еті сорпасы",310],["tuspara","Tuşpara","Тұшпара",275],["kizil","Kırmızı et suyu ile tuşpara","Қызыл сорпа қосылған тұшпара",280],
-  ["narin","Narın çorbası","Нарын",245],["kespe","Dana etinden kesme çorbası","Кеспе көже",235],["tavukcorba","Tavuk çorbası","Куриный лапша",220],
-  ["solyanka","Solyanka","Солянка",295],["bors","Borş çorbası","Борщ",235],["okroshka","Karışık sebzelerle soğuk ayran çorbası","Окрошка",205],
-  ["dolma","Biber dolması","Голубцы",235]]},
+  ["narin","Narın çorbası","Нарын",345],["bors","Borş çorbası","Борщ",345],["okroshka","Karışık sebzelerle soğuk ayran çorbası","Окрошка",310],
+  ["kuzucorba","Kuzu eti çorbası","Қой еті сорпасы",425],["tuspara","Tuşpara","Тұшпара",350],["tavukcorba","Tavuk çorbası","Куриный лапша",285],
+  ["kespe","Dana etinden kesme çorbası","Кеспе көже",345],["solyanka","Solyanka","Солянка",395],["manpar","Manpar","Манпар",410],
+  ["kizil","Kırmızı et suyu ile tuşpara","Қызыл сорпа қосылған тұшпара",400]]},
  {id:"atistirmalik",tr:"Atıştırmalıklar",kz:"Тіскебасарлар",items:[
   ["samsa","Etli samsa börek (1)","Самса етпен (1 дана)",75],["samsa","Tavuklu samsa börek (1)","Самса тауықпен (1 дана)",85],
   ["samsa","Karışık samsa","Самса ассорти",510],["potato","Patates kızartması","Картоп фри",95],["bauyrsak","Pişi","Бауырсақ",160],
@@ -288,8 +288,8 @@ const sub = (it) => typeof it[2] === "number" ? it[2] + " " + T[lang].pcs : it[2
 const ITEMS = {};
 MENU.forEach(c => c.items.forEach((it, i) => { ITEMS[c.id + "-" + i] = {it, v: String(it[3]).split("/").map(Number)}; }));
 let cart = {};
-try { const s = JSON.parse(localStorage.getItem("shanyrak-cart-2") || "{}"); for (const k in s) if (ITEMS[k.replace(/-\d+$/, "")] && s[k] > 0) cart[k] = Math.min(99, s[k] | 0); } catch (e) {}
-const save = () => { try { localStorage.setItem("shanyrak-cart-2", JSON.stringify(cart)); } catch (e) {} };
+try { const s = JSON.parse(localStorage.getItem("shanyrak-cart-3") || "{}"); for (const k in s) if (ITEMS[k.replace(/-\d+$/, "")] && s[k] > 0) cart[k] = Math.min(99, s[k] | 0); } catch (e) {}
+const save = () => { try { localStorage.setItem("shanyrak-cart-3", JSON.stringify(cart)); } catch (e) {} };
 const lines = () => Object.keys(cart).filter(k => cart[k] > 0).map(k => {
   const id = k.replace(/-\d+$/, ""), vi = +k.split("-").pop(), x = ITEMS[id];
   return {k, it: x.it, multi: x.v.length > 1, p: x.v[vi], q: cart[k]};
